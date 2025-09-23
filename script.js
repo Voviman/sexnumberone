@@ -17,10 +17,10 @@ class MusicPlayer {
         // Демо треки с оригинальными текстами
         this.tracks = [
             {
-                title: "Migraine",
-                artist: "Twenty One Pilots",
+                title: "Interlude",
+                artist: "Chapter I",
                 cover: "img/photo.jpg",
-                src: "audio/mind-maze.mp3",
+                src: "audio/interlude.flac",
                 lyrics: [
                     { time: 0, text: "Am I the only one I know" },
                     { time: 4.5, text: "Waging my wars behind my face and above my throat?" },
@@ -41,10 +41,10 @@ class MusicPlayer {
                 ]
             }, 
             {
-                title: "Silent Screams",
-                artist: "Digital Pilots",
-                cover: "https://via.placeholder.com/300x300/7c3aed/ffffff?text=DP",
-                src: "audio/silent-screams.mp3",
+                title: "The Day Before",
+                artist: "Chapter I",
+                cover: "img/thedaybefore.jpg",
+                src: "audio/thedaybefore.mp3",
                 lyrics: [
                     { time: 0, text: "In the quiet of the night" },
                     { time: 4, text: "When the world has gone to sleep" },
@@ -61,9 +61,29 @@ class MusicPlayer {
                 ]
             },
             {
-                title: "Neon Dreams",
-                artist: "Digital Pilots",
-                cover: "https://via.placeholder.com/300x300/06b6d4/ffffff?text=DP",
+                title: "The Meeting",
+                artist: "Chapter I",
+                cover: "img/the meeting.jpg",
+                src: "audio/themeeting.m4a",
+                lyrics: [
+                    { time: 0, text: "City lights are calling out" },
+                    { time: 3, text: "Through the neon-colored night" },
+                    { time: 6, text: "Dreams are what it's all about" },
+                    { time: 9, text: "In this artificial light" },
+                    { time: 12, text: "Running through electric streets" },
+                    { time: 15, text: "Chasing visions in my head" },
+                    { time: 18, text: "Where reality and fantasy meet" },
+                    { time: 21, text: "In these neon dreams instead" },
+                    { time: 24, text: "Neon dreams, neon dreams" },
+                    { time: 27, text: "Nothing's quite what it seems" },
+                    { time: 30, text: "Neon dreams, neon dreams" },
+                    { time: 33, text: "Living in electric schemes" }
+                ]
+            },
+            {
+                title: "Dazzling Sun",
+                artist: "Chapter I",
+                cover: "img/dazzlingsung.jpg",
                 src: "audio/neon-dreams.mp3",
                 lyrics: [
                     { time: 0, text: "City lights are calling out" },
@@ -79,7 +99,67 @@ class MusicPlayer {
                     { time: 30, text: "Neon dreams, neon dreams" },
                     { time: 33, text: "Living in electric schemes" }
                 ]
-            }
+            },
+            {
+                title: "Clear Night",
+                artist: "Chapter I",
+                cover: "img/clearnight.jpg",
+                src: "audio/night.m4a",
+                lyrics: [
+                    { time: 0, text: "City lights are calling out" },
+                    { time: 3, text: "Through the neon-colored night" },
+                    { time: 6, text: "Dreams are what it's all about" },
+                    { time: 9, text: "In this artificial light" },
+                    { time: 12, text: "Running through electric streets" },
+                    { time: 15, text: "Chasing visions in my head" },
+                    { time: 18, text: "Where reality and fantasy meet" },
+                    { time: 21, text: "In these neon dreams instead" },
+                    { time: 24, text: "Neon dreams, neon dreams" },
+                    { time: 27, text: "Nothing's quite what it seems" },
+                    { time: 30, text: "Neon dreams, neon dreams" },
+                    { time: 33, text: "Living in electric schemes" }
+                ]
+            },
+            {
+                title: "Dezzz Grips",
+                artist: "Chapter I",
+                cover: "img/dez grips.png",
+                src: "audio/dezgrips.mp3",
+                lyrics: [
+                    { time: 0, text: "City lights are calling out" },
+                    { time: 3, text: "Through the neon-colored night" },
+                    { time: 6, text: "Dreams are what it's all about" },
+                    { time: 9, text: "In this artificial light" },
+                    { time: 12, text: "Running through electric streets" },
+                    { time: 15, text: "Chasing visions in my head" },
+                    { time: 18, text: "Where reality and fantasy meet" },
+                    { time: 21, text: "In these neon dreams instead" },
+                    { time: 24, text: "Neon dreams, neon dreams" },
+                    { time: 27, text: "Nothing's quite what it seems" },
+                    { time: 30, text: "Neon dreams, neon dreams" },
+                    { time: 33, text: "Living in electric schemes" }
+                ]
+            },
+            {
+                title: "New Family Members",
+                artist: "Chapter II",
+                cover: "img/newfamilymembers.jpg",
+                src: "audio/dezgrips.mp3",
+                lyrics: [
+                    { time: 0, text: "City lights are calling out" },
+                    { time: 3, text: "Through the neon-colored night" },
+                    { time: 6, text: "Dreams are what it's all about" },
+                    { time: 9, text: "In this artificial light" },
+                    { time: 12, text: "Running through electric streets" },
+                    { time: 15, text: "Chasing visions in my head" },
+                    { time: 18, text: "Where reality and fantasy meet" },
+                    { time: 21, text: "In these neon dreams instead" },
+                    { time: 24, text: "Neon dreams, neon dreams" },
+                    { time: 27, text: "Nothing's quite what it seems" },
+                    { time: 30, text: "Neon dreams, neon dreams" },
+                    { time: 33, text: "Living in electric schemes" }
+                ]
+            },
         ];
         
         this.init();
