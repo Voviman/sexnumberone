@@ -174,9 +174,21 @@ class MusicPlayer {
     
     bindEvents() {
         // Кнопки управления
-        this.playPauseBtn.addEventListener('click', () => this.togglePlayPause());
-        this.prevBtn.addEventListener('click', () => this.previousTrack());
-        this.nextBtn.addEventListener('click', () => this.nextTrack());
+        this.playPauseBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            this.playPauseBtn.blur(); // убираем фокус с кнопки
+            this.togglePlayPause();
+        });
+        this.prevBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            this.prevBtn.blur(); // убираем фокус с кнопки
+            this.previousTrack();
+        });
+        this.nextBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            this.nextBtn.blur(); // убираем фокус с кнопки
+            this.nextTrack();
+        });
         
         // Прогресс бар
         this.progressSlider.addEventListener('input', () => this.seek());

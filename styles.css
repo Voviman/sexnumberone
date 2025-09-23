@@ -125,6 +125,25 @@ body {
     transform: none !important;
 }
 
+/* Полное отключение фокуса для всех кнопок */
+.control-btn {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    -khtml-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+
+.control-btn:focus-visible {
+    outline: none !important;
+}
+
+.play-btn:focus-visible {
+    outline: none !important;
+}
+
 .control-btn:hover {
     background: transparent !important;
     box-shadow: none !important;
