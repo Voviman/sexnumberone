@@ -176,18 +176,31 @@ class MusicPlayer {
         // Кнопки управления
         this.playPauseBtn.addEventListener('click', (e) => {
             e.preventDefault();
-            this.playPauseBtn.blur(); // убираем фокус с кнопки
+            e.stopPropagation();
             this.togglePlayPause();
+            // Убираем фокус без задержки
+            setTimeout(() => {
+                this.playPauseBtn.blur();
+                document.activeElement.blur();
+            }, 0);
         });
         this.prevBtn.addEventListener('click', (e) => {
             e.preventDefault();
-            this.prevBtn.blur(); // убираем фокус с кнопки
+            e.stopPropagation();
             this.previousTrack();
+            setTimeout(() => {
+                this.prevBtn.blur();
+                document.activeElement.blur();
+            }, 0);
         });
         this.nextBtn.addEventListener('click', (e) => {
             e.preventDefault();
-            this.nextBtn.blur(); // убираем фокус с кнопки
+            e.stopPropagation();
             this.nextTrack();
+            setTimeout(() => {
+                this.nextBtn.blur();
+                document.activeElement.blur();
+            }, 0);
         });
         
         // Прогресс бар
@@ -337,20 +350,31 @@ class MusicPlayer {
     updateSyncedLyrics() {
         const currentTime = this.audio.currentTime;
         const lines = this.lyricsContainer.querySelectorAll('.lyrics-line');
+        let activeIndex = -1;
         
+        // Находим активную строку
         lines.forEach((line, index) => {
             const lineTime = parseFloat(line.dataset.time);
             const nextLineTime = lines[index + 1] ? parseFloat(lines[index + 1].dataset.time) : Infinity;
             
-            line.classList.remove('active', 'past', 'upcoming');
-            
             if (currentTime >= lineTime && currentTime < nextLineTime) {
+                activeIndex = index;
+            }
+        });
+        
+        // Показываем только активную и следующую строки
+        lines.forEach((line, index) => {
+            line.classList.remove('active', 'next', 'hidden');
+            
+            if (index === activeIndex) {
                 line.classList.add('active');
-                line.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            } else if (currentTime >= lineTime) {
-                line.classList.add('past');
+                line.style.display = 'block';
+            } else if (index === activeIndex + 1) {
+                line.classList.add('next');
+                line.style.display = 'block';
             } else {
-                line.classList.add('upcoming');
+                line.classList.add('hidden');
+                line.style.display = 'none';
             }
         });
     }
