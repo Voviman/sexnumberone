@@ -13,6 +13,7 @@ class MusicPlayer {
         this.isPlaying = false;
         this.currentTrack = 0;
         this.repeatMode = 1; // автоматический повтор всех треков
+        this.dezzzGripsAnimationTriggered = false; // флаг для анимации Dezzz Grips
         
         // Демо треки с оригинальными текстами
         this.tracks = [
@@ -205,6 +206,15 @@ class MusicPlayer {
         document.getElementById('artistName').textContent = track.artist;
         document.getElementById('albumImage').src = track.cover;
         
+        // Добавляем/убираем класс для вращения иконки только для Dezzz Grips
+        const albumImage = document.getElementById('albumImage');
+        if (track.title === "Dezzz Grips") {
+            albumImage.classList.add('rotating-track');
+            this.dezzzGripsAnimationTriggered = false; // сбрасываем флаг при загрузке трека
+        } else {
+            albumImage.classList.remove('rotating-track');
+        }
+        
         // Сбрасываем прогресс
         this.progress.style.width = '0%';
         this.progressSlider.value = 0;
@@ -294,6 +304,9 @@ class MusicPlayer {
             
             this.currentTimeSpan.textContent = this.formatTime(currentTime);
             
+            // Проверяем, нужно ли запустить анимацию для Dezzz Grips
+            this.checkDezzzGripsAnimation(currentTime);
+            
             // Обновляем синхронизированный текст
             this.updateSyncedLyrics();
         }
@@ -330,6 +343,22 @@ class MusicPlayer {
         });
     }
     
+    checkDezzzGripsAnimation(currentTime) {
+        // Проверяем, играет ли Dezzz Grips и не была ли анимация уже запущена
+        if (this.tracks[this.currentTrack].title === "Dezzz Grips" && 
+            !this.dezzzGripsAnimationTriggered && 
+            this.audio.duration && 
+            !isNaN(this.audio.duration)) {
+            
+            // Запускаем анимацию за 10 секунд до конца
+            const timeLeft = this.audio.duration - currentTime;
+            if (timeLeft <= 10 && timeLeft > 0) {
+                this.dezzzGripsAnimationTriggered = true;
+                this.triggerDezzzGripsEndAnimation();
+            }
+        }
+    }
+    
     handleTrackEnd() {
         if (this.repeatMode === 2) {
             // Повторить текущий трек
@@ -342,6 +371,67 @@ class MusicPlayer {
             // Остановить воспроизведение
             this.pause();
         }
+    }
+    
+    triggerDezzzGripsEndAnimation() {
+        // Создаем контейнер для анимации
+        const animationContainer = document.createElement('div');
+        animationContainer.className = 'dezzz-grips-animation';
+        document.body.appendChild(animationContainer);
+        
+        // Создаем самолет
+        const plane = document.createElement('div');
+        plane.className = 'plane';
+        plane.innerHTML = '✈️';
+        animationContainer.appendChild(plane);
+        
+        // Создаем бомбу
+        const bomb = document.createElement('div');
+        bomb.className = 'bomb';
+        bomb.innerHTML = '💣';
+        animationContainer.appendChild(bomb);
+        
+        // Запускаем анимацию самолета
+        setTimeout(() => {
+            plane.classList.add('flying');
+        }, 100);
+        
+        // Сбрасываем бомбу через 2 секунды
+        setTimeout(() => {
+            bomb.classList.add('dropping');
+        }, 2000);
+        
+        // Взрыв через 4 секунды
+        setTimeout(() => {
+            bomb.innerHTML = '💥';
+            bomb.classList.add('exploding');
+            
+            // Эффект вспышки
+            const flash = document.createElement('div');
+            flash.className = 'nuclear-flash';
+            animationContainer.appendChild(flash);
+            
+            // Заставляем иконку альбома упасть через 1 секунду после взрыва
+            setTimeout(() => {
+                const albumImage = document.getElementById('albumImage');
+                if (albumImage) {
+                    albumImage.classList.add('falling-after-explosion');
+                }
+            }, 1000);
+            
+            // Убираем анимацию через 3 секунды
+            setTimeout(() => {
+                document.body.removeChild(animationContainer);
+                
+                // Возвращаем иконку в нормальное состояние через небольшую задержку
+                setTimeout(() => {
+                    const albumImage = document.getElementById('albumImage');
+                    if (albumImage) {
+                        albumImage.classList.remove('falling-after-explosion');
+                    }
+                }, 500);
+            }, 3000);
+        }, 4000);
     }
     
     formatTime(seconds) {
@@ -359,17 +449,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // Дополнительные эффекты
 document.addEventListener('DOMContentLoaded', () => {
-    // Эффект свечения для активных элементов
-    const buttons = document.querySelectorAll('.control-btn, .karaoke-toggle');
-    buttons.forEach(button => {
-        button.addEventListener('mouseenter', () => {
-            button.style.boxShadow = '0 0 20px rgba(29, 185, 84, 0.3)';
-        });
-        
-        button.addEventListener('mouseleave', () => {
-            button.style.boxShadow = 'none';
-        });
-    });
+    // Эффекты свечения отключены для минималистичного дизайна
     
     // Анимация загрузки
     const playerContainer = document.querySelector('.player-container');

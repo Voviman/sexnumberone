@@ -19,7 +19,7 @@ body {
 .player-container {
     background: rgba(40, 40, 40, 0.95);
     border-radius: 20px;
-    padding: 20px;
+    padding: 15px;
     width: 100%;
     max-width: 420px;
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
@@ -31,7 +31,7 @@ body {
 /* Обложка альбома */
 .album-cover {
     text-align: center;
-    margin-bottom: 20px;
+    margin-bottom: 15px;
 }
 
 .album-cover img {
@@ -46,13 +46,13 @@ body {
 }
 
 .album-cover img:hover {
-    transform: scale(1.05);
+    /* hover эффекты отключены */
 }
 
 /* Информация о треке */
 .track-info {
     text-align: center;
-    margin-bottom: 25px;
+    margin-bottom: 18px;
 }
 
 .track-info h1 {
@@ -76,7 +76,7 @@ body {
     justify-content: center;
     align-items: center;
     gap: 20px;
-    margin-bottom: 25px;
+    margin-bottom: 18px;
 }
 
 .control-btn {
@@ -87,34 +87,64 @@ body {
     font-size: 18px;
     padding: 10px;
     border-radius: 50%;
-    transition: all 0.3s ease;
+    transition: none;
     width: 50px;
     height: 50px;
     display: flex;
     align-items: center;
     justify-content: center;
     outline: none;
+    box-shadow: none;
 }
 
 .control-btn:focus {
-    outline: none;
+    outline: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+}
+
+.control-btn:active {
+    outline: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    transform: none !important;
+}
+
+.play-btn:focus {
+    outline: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    border: none !important;
+}
+
+.play-btn:active {
+    outline: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    border: none !important;
+    transform: none !important;
 }
 
 .control-btn:hover {
-    background: rgba(255, 255, 255, 0.1);
-    transform: scale(1.1);
+    background: transparent !important;
+    box-shadow: none !important;
+    transform: none !important;
 }
 
 .play-btn {
-    background: #1db954;
+    background: transparent;
+    border: none;
     font-size: 20px;
     width: 60px;
     height: 60px;
+    box-shadow: none;
 }
 
 .play-btn:hover {
-    background: #1ed760;
-    transform: scale(1.1);
+    background: transparent !important;
+    box-shadow: none !important;
+    transform: none !important;
+    border: none !important;
 }
 
 /* Прогресс бар */
@@ -122,7 +152,7 @@ body {
     display: flex;
     align-items: center;
     gap: 15px;
-    margin-bottom: 30px;
+    margin-bottom: 20px;
 }
 
 .progress-container span {
@@ -187,8 +217,8 @@ body {
 .lyrics-section {
     background: rgba(0, 0, 0, 0.3);
     border-radius: 15px;
-    padding: 20px;
-    margin-bottom: 20px;
+    padding: 15px;
+    margin-bottom: 15px;
     border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
@@ -196,18 +226,18 @@ body {
 .lyrics-container {
     max-height: 280px;
     overflow-y: auto;
-    padding: 15px 0;
+    padding: 10px 0;
     scroll-behavior: smooth;
 }
 
 .lyrics-line {
-    padding: 15px 20px;
+    padding: 10px 15px;
     font-size: 18px;
     color: #888888;
     transition: color 0.6s ease, transform 0.6s ease, opacity 0.6s ease;
     border-radius: 10px;
-    margin: 6px 0;
-    line-height: 1.7;
+    margin: 4px 0;
+    line-height: 1.5;
     text-align: center;
     font-weight: 400;
     opacity: 0.7;
@@ -258,6 +288,165 @@ body {
     }
 }
 
+/* Анимация вращения для Dezzz Grips */
+@keyframes rotate {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.rotating-track {
+    animation: rotate 3s linear infinite;
+}
+
+/* Эффект падения иконки после взрыва */
+.falling-after-explosion {
+    animation: fallOffScreen 2s ease-in forwards !important;
+    z-index: 10000;
+}
+
+/* Анимация для Dezzz Grips - самолет и ядерная бомба */
+.dezzz-grips-animation {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 9999;
+    overflow: hidden;
+}
+
+.plane {
+    position: absolute;
+    top: 20%;
+    left: -100px;
+    font-size: 40px;
+    transform: rotate(-10deg);
+    transition: none;
+}
+
+.plane.flying {
+    animation: flyAcross 4s linear forwards;
+}
+
+.bomb {
+    position: absolute;
+    top: 25%;
+    left: -100px;
+    font-size: 30px;
+    opacity: 0;
+    transition: none;
+}
+
+.bomb.dropping {
+    opacity: 1;
+    animation: dropBomb 2s ease-in forwards;
+}
+
+.bomb.exploding {
+    font-size: 80px;
+    animation: explode 1s ease-out forwards;
+}
+
+.nuclear-flash {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, 
+        rgba(255, 255, 255, 0.9) 0%, 
+        rgba(255, 200, 0, 0.7) 30%, 
+        rgba(255, 100, 0, 0.5) 60%, 
+        transparent 100%);
+    animation: nuclearFlash 2s ease-out forwards;
+}
+
+@keyframes flyAcross {
+    0% {
+        left: -100px;
+        top: 20%;
+    }
+    50% {
+        left: 50%;
+        top: 22%;
+    }
+    100% {
+        left: calc(100% + 100px);
+        top: 25%;
+    }
+}
+
+@keyframes dropBomb {
+    0% {
+        left: 50%;
+        top: 25%;
+        transform: rotate(0deg);
+    }
+    100% {
+        left: 52%;
+        top: 70%;
+        transform: rotate(180deg);
+    }
+}
+
+@keyframes explode {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(3);
+        opacity: 0.8;
+    }
+    100% {
+        transform: scale(5);
+        opacity: 0;
+    }
+}
+
+@keyframes nuclearFlash {
+    0% {
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.8;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+
+@keyframes fallOffScreen {
+    0% {
+        transform: rotate(0deg) translateY(0px);
+        opacity: 1;
+    }
+    25% {
+        transform: rotate(90deg) translateY(50px);
+        opacity: 0.8;
+    }
+    50% {
+        transform: rotate(180deg) translateY(150px);
+        opacity: 0.6;
+    }
+    75% {
+        transform: rotate(270deg) translateY(300px);
+        opacity: 0.3;
+    }
+    100% {
+        transform: rotate(360deg) translateY(500px);
+        opacity: 0;
+    }
+}
+
 /* Адаптивность */
 @media (max-width: 480px) {
     body {
@@ -272,7 +461,7 @@ body {
     }
     
     .album-cover {
-        margin-bottom: 15px;
+        margin-bottom: 12px;
     }
     
     .album-cover img {
@@ -281,7 +470,7 @@ body {
     }
     
     .track-info {
-        margin-bottom: 20px;
+        margin-bottom: 15px;
     }
     
     .track-info h1 {
@@ -294,7 +483,7 @@ body {
     }
     
     .player-controls {
-        margin-bottom: 20px;
+        margin-bottom: 15px;
         gap: 15px;
     }
     
@@ -311,7 +500,7 @@ body {
     }
     
     .progress-container {
-        margin-bottom: 25px;
+        margin-bottom: 18px;
         gap: 10px;
     }
     
@@ -321,19 +510,19 @@ body {
     }
     
     .lyrics-section {
-        padding: 15px;
-        margin-bottom: 15px;
+        padding: 12px;
+        margin-bottom: 12px;
     }
     
     .lyrics-container {
         max-height: 250px;
-        padding: 10px 0;
+        padding: 8px 0;
     }
     
     .lyrics-line {
-        padding: 12px 15px;
+        padding: 8px 12px;
         font-size: 17px;
-        margin: 4px 0;
+        margin: 3px 0;
     }
     
     .lyrics-line.active {
@@ -360,7 +549,7 @@ body {
     
     .lyrics-line {
         font-size: 16px;
-        padding: 10px 12px;
+        padding: 8px 10px;
     }
     
     .lyrics-line.active {
